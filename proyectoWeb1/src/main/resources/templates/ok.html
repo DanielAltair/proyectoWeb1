@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Alumno guardado</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+    <h1>¡OK!</h1>
+    <p>El alumno se ha guardado correctamente.</p>
+
+    <form th:action="@{alumnos/nuevo}" method="get">
+        <button type="submit">Volver al formulario</button>
+    </form>
+
+</body>
+</html>
