@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear mi currículum</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+    <script src="/js/curriculum.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Crear mi currículum</h1>
+        <p>Completa cada apartado para preparar tu CV.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Datos personales</h2>
+            <p>Añade tu información de contacto.</p>
+             <button type="button" onclick="abrirPopUp('/curriculum/popups/datos-personales')">Añadir datos personales</button>
+        </section>
+
+        <div id="fondoOscuro" hidden></div>
+
+        <div id="popUp" hidden>
+            <iframe id="contenidoPopUp" title="Datos personales"></iframe>
+            <button type="button" onclick="cerrarPopUp()">Cerrar</button>
+        </div>
+    </main>
+</body>
+</html>
