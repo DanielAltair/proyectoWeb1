@@ -24,7 +24,7 @@ public class AlumnoServiceImpl implements AlumnoService{
     public void guardarAlumno(AlumnoDto dto) {
 
         if(!Validaciones.validacionDni(dto.getDni())){
-            throw new IllegalArgumentException("DNI no válido");
+            throw new IllegalArgumentException("DNI/NIF no válido");
         }
 
        Alumno alumno = new Alumno();
