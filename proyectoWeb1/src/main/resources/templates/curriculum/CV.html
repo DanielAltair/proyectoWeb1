@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Crear mi currículum</title>
@@ -13,12 +13,52 @@
     </header>
 
     <main>
-        <section>
-            <h2>Datos personales</h2>
-            <p>Añade tu información de contacto.</p>
-             <button type="button" onclick="abrirPopUp('/curriculum/popups/datos-personales')">Añadir datos personales</button>
-        </section>
+        <form th:action="@{/curriculum/guardar}" th:object="${curriculumRequestDto}" method="post">
+            <section>
+                <h2>Datos personales</h2>
+                <p>Añade tu información de contacto.</p>
+                <button type="button" onclick="abrirPopUp('/curriculum/popups/datos-personales')">Añadir datos personales</button>
+            </section>
 
+                <div id="previsualizacionDatosPersonales">
+                    <p id="vistaNombre"></p>
+                    <p id="vistaEmail"></p>
+                    <p id="vistaTelefono"></p>
+                    <p id="vistaCiudad"></p>
+                    <p id="vistaFechaNacimiento"></p>
+                    <p id="vistaDniNie"></p>
+                </div>
+
+                <input type="hidden" th:field="*{nombreCompleto}">
+                <input type="hidden" th:field="*{email}">
+                <input type="hidden" th:field="*{telefono}">
+                <input type="hidden" th:field="*{ciudad}">
+                <input type="hidden" th:field="*{fechaNacimiento}">
+                <input type="hidden" th:field="*{dniNie}">
+
+            <section>
+                <h2>Perfil profesional</h2>
+                <p>Resume quién eres, qué sabes hacer y qué trabajo buscas.</p>
+
+            <button type="button" onclick="abrirPopUp('/curriculum/popups/perfil-profesional')">Añadir perfil profesional</button>
+            </section>
+
+            <section>
+                <h2>Formación</h2>
+                <p>Añade tus estudios, el centro educativo y las fechas.</p>
+
+                <button type="button" onclick="abrirPopUp('/curriculum/popups/formacion')">Añadir formación</button>
+            </section>
+
+            <section>
+                <h2>Experiencias y proyectos</h2>
+                <p>Cuenta tus trabajos, prácticas o proyectos y las tareas que realizaste.</p>
+
+                <button type="button" onclick="abrirPopUp('/curriculum/popups/experiencias')">Añadir experiencias y proyectos</button>
+            </section>
+        
+        <button type="submit">Guardar CV</button>
+        </form>
         <div id="fondoOscuro" hidden></div>
 
         <div id="popUp" hidden>

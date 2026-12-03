@@ -25,4 +25,38 @@ public class Validaciones {
 
 
     }
+
+    public static boolean validacionNie(String nie) {
+        if (nie == null || nie.length() != 9) {
+            return false;
+        }
+
+        nie = nie.toUpperCase();
+
+        String numeroNie;
+
+        if (nie.charAt(0) == 'X') {
+            numeroNie = "0" + nie.substring(1, 8);
+        } else if (nie.charAt(0) == 'Y') {
+            numeroNie = "1" + nie.substring(1, 8);
+        } else if (nie.charAt(0) == 'Z') {
+            numeroNie = "2" + nie.substring(1, 8);
+        } else {
+            return false;
+        }
+
+        String letraNie = nie.substring(8);
+        String letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+
+        int numero;
+        try {
+            numero = Integer.parseInt(numeroNie);
+        } catch (NumberFormatException e) {
+            return false;
+        }
+
+        char letraCorrecta = letras.charAt(numero % 23);
+
+        return letraNie.equals(String.valueOf(letraCorrecta));
+    }
 }

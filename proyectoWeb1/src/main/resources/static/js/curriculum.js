@@ -1,7 +1,5 @@
-function abrirPopUp() {
-    document.getElementById("contenidoPopUp").src =
-        "/curriculum/popups/datos-personales";
-
+function abrirPopUp(ruta) {
+    document.getElementById("contenidoPopUp").src = ruta;
     document.getElementById("fondoOscuro").hidden = false;
     document.getElementById("popUp").hidden = false;
 }
