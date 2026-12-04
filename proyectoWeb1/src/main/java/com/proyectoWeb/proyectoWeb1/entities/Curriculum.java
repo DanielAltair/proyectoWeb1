@@ -33,7 +33,7 @@ public class Curriculum {
     @Column(name = "fecha_nacimiento", nullable = false)
     private Timestamp fechaNacimiento;
     
-    @Column(name = "dni_nie", nullable = false, length = 9)
+    @Column(name = "dni_nie", nullable = false, unique = true, length = 9)
     private String dniNie;
 
     @Column(name = "perfil_profesional", length = 2000)

@@ -6,4 +6,5 @@ import com.proyectoWeb.proyectoWeb1.entities.Curriculum;
 
 public interface CurriculumRepository
         extends JpaRepository<Curriculum, Long> {
+        boolean existsByDniNie(String dniNie);
 }

@@ -10,59 +10,105 @@
     <header>
         <h1>Crear mi currículum</h1>
         <p>Completa cada apartado para preparar tu CV.</p>
+
+        <p th:if="${mensajeOk}" th:text="${mensajeOk}"></p>
+        <p th:if="${mensajeError}" th:text="${mensajeError}"></p>
     </header>
 
     <main>
         <form th:action="@{/curriculum/guardar}" th:object="${curriculumRequestDto}" method="post">
-            <section>
-                <h2>Datos personales</h2>
-                <p>Añade tu información de contacto.</p>
-                <button type="button" onclick="abrirPopUp('/curriculum/popups/datos-personales')">Añadir datos personales</button>
-            </section>
+             <div class="constructorCv">
 
-                <div id="previsualizacionDatosPersonales">
-                    <p id="vistaNombre"></p>
-                    <p id="vistaEmail"></p>
-                    <p id="vistaTelefono"></p>
-                    <p id="vistaCiudad"></p>
-                    <p id="vistaFechaNacimiento"></p>
-                    <p id="vistaDniNie"></p>
+                <div class="apartadosCv">
+                    <section>
+                    <h2>Datos personales</h2>
+                        <p>Añade tu información de contacto.</p>
+
+                        <button type="button"
+                                onclick="abrirPopUp('/curriculum/popups/datos-personales')">
+                            Añadir datos personales
+                        </button>
+                    </section>
+
+                    <section>
+                        <h2>Perfil profesional</h2>
+                        <p>Resume quién eres, qué sabes hacer y qué trabajo buscas.</p>
+
+                        <button type="button"
+                                onclick="abrirPopUp('/curriculum/popups/perfil-profesional')">
+                            Añadir perfil profesional
+                        </button>
+                    </section>
+
+                    <section>
+                        <h2>Formación</h2>
+                        <p>Añade tus estudios, el centro educativo y las fechas.</p>
+
+                        <button type="button"
+                                onclick="abrirPopUp('/curriculum/popups/formacion')">
+                            Añadir formación
+                        </button>
+                    </section>
+
+                    <section>
+                        <h2>Experiencias y proyectos</h2>
+                        <p>Cuenta tus trabajos, prácticas o proyectos y las tareas que realizaste.</p>
+
+                        <button type="button"
+                                onclick="abrirPopUp('/curriculum/popups/experiencias')">
+                            Añadir experiencias y proyectos
+                        </button>
+                    </section>
                 </div>
 
-                <input type="hidden" th:field="*{nombreCompleto}">
-                <input type="hidden" th:field="*{email}">
-                <input type="hidden" th:field="*{telefono}">
-                <input type="hidden" th:field="*{ciudad}">
-                <input type="hidden" th:field="*{fechaNacimiento}">
-                <input type="hidden" th:field="*{dniNie}">
+                <aside class="vistaPreviaCv">
+                    <h2>Vista previa</h2>
 
-            <section>
-                <h2>Perfil profesional</h2>
-                <p>Resume quién eres, qué sabes hacer y qué trabajo buscas.</p>
+                    <div class="documentoCv">
+                        <h1 id="vistaNombre" th:text="${curriculumRequestDto.nombreCompleto != null ? curriculumRequestDto.nombreCompleto : ''}"></h1>
 
-            <button type="button" onclick="abrirPopUp('/curriculum/popups/perfil-profesional')">Añadir perfil profesional</button>
-            </section>
+                        <p id="vistaEmail" th:text="${curriculumRequestDto.email != null ? 'Email: ' + curriculumRequestDto.email : ''}"></p>
 
-            <section>
-                <h2>Formación</h2>
-                <p>Añade tus estudios, el centro educativo y las fechas.</p>
+                        <p id="vistaTelefono" th:text="${curriculumRequestDto.telefono != null ? 'Teléfono: ' + curriculumRequestDto.telefono : ''}"></p>
 
-                <button type="button" onclick="abrirPopUp('/curriculum/popups/formacion')">Añadir formación</button>
-            </section>
+                        <p id="vistaCiudad" th:text="${curriculumRequestDto.ciudad != null ? 'Ciudad: ' + curriculumRequestDto.ciudad : ''}"></p>
 
-            <section>
-                <h2>Experiencias y proyectos</h2>
-                <p>Cuenta tus trabajos, prácticas o proyectos y las tareas que realizaste.</p>
+                        <p id="vistaFechaNacimiento" th:text="${curriculumRequestDto.fechaNacimiento != null ? 'Fecha de nacimiento: ' + curriculumRequestDto.fechaNacimiento : ''}"></p>
 
-                <button type="button" onclick="abrirPopUp('/curriculum/popups/experiencias')">Añadir experiencias y proyectos</button>
-            </section>
-        
-        <button type="submit">Guardar CV</button>
+                        <p id="vistaDniNie" th:text="${curriculumRequestDto.dniNie != null ? 'DNI/NIE: ' + curriculumRequestDto.dniNie : ''}"></p>
+
+                        <section>
+                            <h2>Perfil profesional</h2>
+
+                            <p id="vistaPerfilProfesional" th:text="${curriculumRequestDto.perfilProfesional != null? curriculumRequestDto.perfilProfesional : ''}"></p>
+                        </section>
+
+                        <section>
+                            <h2>Formación</h2>
+
+                            <p id="vistaFormacion" th:text="${curriculumRequestDto.formacion != null ? curriculumRequestDto.formacion : ''}"></p>
+                        </section>
+                    </div>
+                </aside>
+
+            </div>
+
+            <input type="hidden" th:field="*{nombreCompleto}">
+            <input type="hidden" th:field="*{email}">
+            <input type="hidden" th:field="*{telefono}">
+            <input type="hidden" th:field="*{ciudad}">
+            <input type="hidden" th:field="*{fechaNacimiento}">
+            <input type="hidden" th:field="*{dniNie}">
+            <input type="hidden" th:field="*{perfilProfesional}">
+            <input type="hidden" th:field="*{formacion}">
+
+            <button type="submit">Guardar CV</button>
         </form>
+
         <div id="fondoOscuro" hidden></div>
 
         <div id="popUp" hidden>
-            <iframe id="contenidoPopUp" title="Datos personales"></iframe>
+            <iframe id="contenidoPopUp" title="Formulario del apartado"></iframe>
             <button type="button" onclick="cerrarPopUp()">Cerrar</button>
         </div>
     </main>
