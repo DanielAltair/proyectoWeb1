@@ -1,0 +1,91 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #233044;
+    background: linear-gradient(135deg, #eaf1f8, #f8fafc);
+}
+
+.paginaLogin {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.tarjetaLogin {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(35, 48, 68, 0.12);
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+}
+
+.instruccion {
+    margin: 0 0 28px;
+    color: #68778b;
+}
+
+.campo {
+    margin-bottom: 20px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.campo input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.campo input:focus {
+    outline: none;
+    border-color: #3974b8;
+    box-shadow: 0 0 0 3px rgba(57, 116, 184, 0.15);
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background-color: #3974b8;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #2d609b;
+}
+
+.mensajeError {
+    margin: 0 0 20px;
+    padding: 12px;
+    border-radius: 8px;
+    color: #9f2424;
+    background-color: #fdecec;
+}
+
+@media (max-width: 480px) {
+    .tarjetaLogin {
+        padding: 28px 22px;
+    }
+}
