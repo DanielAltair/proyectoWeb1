@@ -58,3 +58,137 @@ function guardarFormacion() {
 
     cerrarPopUp();
 }
+
+function guardarExperiencias() {
+    var documentoPopUp = document.getElementById("contenidoPopUp").contentWindow.document;
+
+    var experiencias = documentoPopUp.getElementById("experiencias").value;
+
+    document.getElementById("experiencias").value = experiencias;
+    document.getElementById("vistaExperiencias").textContent = experiencias;
+
+    cerrarPopUp();
+}
+
+function guardarCompetencias() {
+    var documentoPopUp = document.getElementById("contenidoPopUp").contentWindow.document;
+
+    var competencias = documentoPopUp.getElementById("competencias").value;
+
+    document.getElementById("competencias").value = competencias;
+    document.getElementById("vistaCompetencias").textContent = competencias;
+
+    cerrarPopUp();
+}
+
+function guardarAptitudes() {
+    var documentoPopUp = document.getElementById("contenidoPopUp").contentWindow.document;
+
+    var aptitudes = documentoPopUp.getElementById("aptitudes").value;
+
+    document.getElementById("aptitudes").value = aptitudes;
+    document.getElementById("vistaAptitudes").textContent = aptitudes;
+
+    cerrarPopUp();
+}
+
+function guardarIdiomas() {
+    var documentoPopUp = document.getElementById("contenidoPopUp").contentWindow.document;
+
+    var idiomas = documentoPopUp.getElementById("idiomas").value;
+
+    document.getElementById("idiomas").value = idiomas;
+    document.getElementById("vistaIdiomas").textContent = idiomas;
+
+    cerrarPopUp();
+}
+
+function editarDatosPersonales() {
+    //Espera a que se cargue el popup antes de intentar acceder a su contenido.
+    var iframe = document.getElementById("contenidoPopUp");
+
+    iframe.onload = function () {
+        var documentoPopUp = iframe.contentWindow.document;
+
+        documentoPopUp.getElementById("nombre").value = document.getElementById("nombreCompleto").value;
+        documentoPopUp.getElementById("email").value = document.getElementById("email").value;
+        documentoPopUp.getElementById("telefono").value = document.getElementById("telefono").value;
+        documentoPopUp.getElementById("ciudad").value = document.getElementById("ciudad").value;
+        documentoPopUp.getElementById("fechaNacimiento").value = document.getElementById("fechaNacimiento").value;
+        documentoPopUp.getElementById("dniNie").value = document.getElementById("dniNie").value;
+    };
+
+    abrirPopUp('/curriculum/popups/datos-personales');
+}
+
+function editarPerfilProfesional() {
+    var iframe = document.getElementById("contenidoPopUp");
+
+    iframe.onload = function () {
+        var documentoPopUp = iframe.contentWindow.document;
+
+        documentoPopUp.getElementById("perfilProfesional").value = document.getElementById("perfilProfesional").value;
+    };
+
+    abrirPopUp('/curriculum/popups/perfil-profesional');
+}
+
+function editarFormacion() {
+    var iframe = document.getElementById("contenidoPopUp");
+
+    iframe.onload = function () {
+        var documentoPopUp = iframe.contentWindow.document;
+
+        documentoPopUp.getElementById("formacion").value = document.getElementById("formacion").value;
+    };
+
+    abrirPopUp('/curriculum/popups/formacion');
+}
+
+function editarExperiencias() {
+    var iframe = document.getElementById("contenidoPopUp");
+
+    iframe.onload = function () {
+        var documentoPopUp = iframe.contentWindow.document;
+
+        documentoPopUp.getElementById("experiencias").value = document.getElementById("experiencias").value;
+    };
+
+    abrirPopUp('/curriculum/popups/experiencias');
+}
+
+function editarCompetencias() {
+    var iframe = document.getElementById("contenidoPopUp");
+
+    iframe.onload = function () {
+        var documentoPopUp = iframe.contentWindow.document;
+
+        documentoPopUp.getElementById("competencias").value = document.getElementById("competencias").value;
+    };
+
+    abrirPopUp('/curriculum/popups/competencias');
+}
+
+function editarAptitudes() {
+    var iframe = document.getElementById("contenidoPopUp");
+
+    iframe.onload = function () {
+        var documentoPopUp = iframe.contentWindow.document;
+
+        documentoPopUp.getElementById("aptitudes").value = document.getElementById("aptitudes").value;
+    };
+
+    abrirPopUp('/curriculum/popups/aptitudes');
+}
+
+function editarIdiomas() {
+    var iframe = document.getElementById("contenidoPopUp");
+
+    iframe.onload = function () {
+        var documentoPopUp = iframe.contentWindow.document;
+
+        documentoPopUp.getElementById("idiomas").value = document.getElementById("idiomas").value;
+    };
+
+    abrirPopUp('/curriculum/popups/idiomas');
+}

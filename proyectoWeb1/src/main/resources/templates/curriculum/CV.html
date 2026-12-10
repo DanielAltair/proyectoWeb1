@@ -23,46 +23,81 @@
                     <section>
                     <h2>Datos personales</h2>
                         <p>Añade tu información de contacto.</p>
+                        <div class="accionesApartado">
+                            <button type="button" onclick="abrirPopUp('/curriculum/popups/datos-personales')">Añadir datos personales</button>
 
-                        <button type="button"
-                                onclick="abrirPopUp('/curriculum/popups/datos-personales')">
-                            Añadir datos personales
-                        </button>
+                            <button type="button" onclick="editarDatosPersonales()">Editar</button>
+                        </div>
                     </section>
 
                     <section>
                         <h2>Perfil profesional</h2>
                         <p>Resume quién eres, qué sabes hacer y qué trabajo buscas.</p>
 
-                        <button type="button"
-                                onclick="abrirPopUp('/curriculum/popups/perfil-profesional')">
-                            Añadir perfil profesional
-                        </button>
+                        <div class="accionesApartado">
+                            <button type="button" onclick="abrirPopUp('/curriculum/popups/perfil-profesional')">Añadir perfil profesional</button>
+
+                            <button type="button" onclick="editarPerfilProfesional()">Editar</button>
+                        </div>
                     </section>
 
                     <section>
                         <h2>Formación</h2>
                         <p>Añade tus estudios, el centro educativo y las fechas.</p>
 
-                        <button type="button"
-                                onclick="abrirPopUp('/curriculum/popups/formacion')">
-                            Añadir formación
-                        </button>
+                       <div class="accionesApartado">
+                            <button type="button" onclick="abrirPopUp('/curriculum/popups/formacion')">Añadir formación</button>
+
+                            <button type="button" onclick="editarFormacion()">Editar</button>
+                        </div>
                     </section>
 
                     <section>
                         <h2>Experiencias y proyectos</h2>
                         <p>Cuenta tus trabajos, prácticas o proyectos y las tareas que realizaste.</p>
 
-                        <button type="button"
-                                onclick="abrirPopUp('/curriculum/popups/experiencias')">
-                            Añadir experiencias y proyectos
-                        </button>
+                        <div class="accionesApartado">
+                            <button type="button" onclick="abrirPopUp('/curriculum/popups/experiencias')">Añadir experiencias y proyectos</button>
+
+                            <button type="button" onclick="editarExperiencias()">Editar</button>
+                        </div>
+                    </section>
+
+                    <section>
+                        <h2>Competencias</h2>
+                        <p>Añade las competencias que quieras mostrar en tu CV.</p>
+
+                       <div class="accionesApartado">
+                            <button type="button" onclick="abrirPopUp('/curriculum/popups/competencias')">Añadir competencias</button>
+
+                            <button type="button" onclick="editarCompetencias()">Editar</button>
+                        </div>
+
+                    <section>
+                        <h2>Aptitudes</h2>
+                        <p>Añade las aptitudes que quieras destacar.</p>
+
+                        <div class="accionesApartado">
+                            <button type="button" onclick="abrirPopUp('/curriculum/popups/aptitudes')">Añadir aptitudes</button>
+
+                            <button type="button" onclick="editarAptitudes()">Editar</button>
+                        </div>
+                    </section>
+
+                    <section>
+                        <h2>Idiomas</h2>
+                        <p>Añade los idiomas que hablas y tu nivel.</p>
+
+                       <div class="accionesApartado">
+                            <button type="button" onclick="abrirPopUp('/curriculum/popups/idiomas')">Añadir idiomas</button>
+
+                            <button type="button" onclick="editarIdiomas()">Editar</button>
+                        </div>
                     </section>
                 </div>
 
                 <aside class="vistaPreviaCv">
-                    <h2>Vista previa</h2>
+                    <h2 class="vistaPreviaCv_titulo">Vista previa</h2>
 
                     <div class="documentoCv">
                         <h1 id="vistaNombre" th:text="${curriculumRequestDto.nombreCompleto != null ? curriculumRequestDto.nombreCompleto : ''}"></h1>
@@ -88,7 +123,34 @@
 
                             <p id="vistaFormacion" th:text="${curriculumRequestDto.formacion != null ? curriculumRequestDto.formacion : ''}"></p>
                         </section>
+
+                        <section>
+                            <h2>Experiencias y proyectos</h2>
+
+                            <p id="vistaExperiencias" th:text="${curriculumRequestDto.experiencias != null ? curriculumRequestDto.experiencias : ''}"></p>
+                        </section>
+
+                        <section>
+                            <h2>Competencias</h2>
+
+                            <p id="vistaCompetencias" th:text="${curriculumRequestDto.competencias != null ? curriculumRequestDto.competencias : ''}"></p>
+                        </section>
+
+                        <section>
+                            <h2>Aptitudes</h2>
+
+                            <p id="vistaAptitudes" th:text="${curriculumRequestDto.aptitudes != null ? curriculumRequestDto.aptitudes : ''}"></p>
+                        </section>
+
+                        <section>
+                            <h2>Idiomas</h2>
+
+                            <p id="vistaIdiomas" th:text="${curriculumRequestDto.idiomas != null ? curriculumRequestDto.idiomas : ''}"></p>
+                        </section>
                     </div>
+
+                     <button class="botonGuardarCv" type="submit">Guardar CV</button>
+
                 </aside>
 
             </div>
@@ -101,8 +163,10 @@
             <input type="hidden" th:field="*{dniNie}">
             <input type="hidden" th:field="*{perfilProfesional}">
             <input type="hidden" th:field="*{formacion}">
-
-            <button type="submit">Guardar CV</button>
+            <input type="hidden" th:field="*{experiencias}">
+            <input type="hidden" th:field="*{competencias}">
+            <input type="hidden" th:field="*{aptitudes}">
+            <input type="hidden" th:field="*{idiomas}">
         </form>
 
         <div id="fondoOscuro" hidden></div>

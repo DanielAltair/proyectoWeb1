@@ -57,4 +57,19 @@ public class CurriculumController {
         public String mostrarExperiencias() {
         return "curriculum/popups/experiencias";
     }
+
+    @GetMapping("/popups/competencias")
+        public String mostrarPopupCompetencias() {
+        return "curriculum/popups/competencias";
+    }
+
+    @GetMapping("/popups/aptitudes")
+        public String mostrarPopupAptitudes() {
+        return "curriculum/popups/aptitudes";
+    }
+
+    @GetMapping("/popups/idiomas")
+        public String mostrarPopupIdiomas() {
+        return "curriculum/popups/idiomas";
+    }
 }

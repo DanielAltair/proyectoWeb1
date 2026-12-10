@@ -23,17 +23,13 @@ public class CurriculumServiceImpl implements CurriculumService {
     public void guardarCurriculum(CurriculumRequestDto dto) {
         String dniNie = dto.getDniNie();
 
-        if (curriculumRepository.existsByDniNie(dto.getDniNie())) {
-            throw new IllegalArgumentException("Ya existe un CV con ese DNI/NIE.");
-        }
-
         if (!Validaciones.validacionDni(dniNie)
                 && !Validaciones.validacionNie(dniNie)) {
             throw new IllegalArgumentException("DNI o NIE no válido");
         }
 
-        Curriculum curriculum = new Curriculum();
-
+       Curriculum curriculum = curriculumRepository.findByDniNie(dniNie).orElseGet(Curriculum::new);
+       
         curriculum.setNombreCompleto(dto.getNombreCompleto());
         curriculum.setEmail(dto.getEmail());
         curriculum.setTelefono(dto.getTelefono());
