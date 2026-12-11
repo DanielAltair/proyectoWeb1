@@ -9,10 +9,7 @@
 <body>
     <header>
         <h1>Crear mi currículum</h1>
-        <p>Completa cada apartado para preparar tu CV.</p>
-
-        <p th:if="${mensajeOk}" th:text="${mensajeOk}"></p>
-        <p th:if="${mensajeError}" th:text="${mensajeError}"></p>
+        <p>Completa cada apartado para preparar tu CV</p>
     </header>
 
     <main>
@@ -72,6 +69,7 @@
 
                             <button type="button" onclick="editarCompetencias()">Editar</button>
                         </div>
+                    </section>
 
                     <section>
                         <h2>Aptitudes</h2>
@@ -98,6 +96,9 @@
 
                 <aside class="vistaPreviaCv">
                     <h2 class="vistaPreviaCv_titulo">Vista previa</h2>
+
+                    <p class="mensajeOk" th:if="${mensajeOk}" th:text="${mensajeOk}"></p>
+                    <p class="mensajeError" th:if="${mensajeError}" th:text="${mensajeError}"></p>
 
                     <div class="documentoCv">
                         <h1 id="vistaNombre" th:text="${curriculumRequestDto.nombreCompleto != null ? curriculumRequestDto.nombreCompleto : ''}"></h1>
@@ -149,7 +150,21 @@
                         </section>
                     </div>
 
-                     <button class="botonGuardarCv" type="submit">Guardar CV</button>
+                    <div class="accionesCv">
+
+                        <div class="descargarCv">
+                            <select id="formatoDescarga">
+                                <option value="pdf">PDF</option>
+                                <option value="word">Word</option>
+                                <option value="txt">TXT</option>
+                            </select>
+
+                            <button type="button" class="botonDescargarCv"  onclick="descargarCv()">Descargar</button>
+                        </div>
+
+                        <button class="botonGuardarCv" type="submit">Guardar CV</button>
+                    </div>
+                     
 
                 </aside>
 

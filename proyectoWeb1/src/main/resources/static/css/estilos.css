@@ -1,8 +1,23 @@
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f6f8;
-    color: #1a1a1a;
+    background-color: #F4F5FC;
+    color: #17243B;
     margin: 0;
+    padding: 0px;
+}
+
+header {
+    background-color: #16244C;
+    color: white;
+    padding: 20px 24px;
+    text-align: center;
+}
+
+header > p:first-of-type {
+    color: #788397;
+}
+
+main{
     padding: 24px;
 }
 
@@ -28,9 +43,10 @@ body {
     width: 50%;
     height: 63%;
     background-color: #ffffff;
-    border: 2px solid #2a7f80;
+    border: 2px solid #16244C;
     border-radius: 8px;
     z-index: 11;
+    overflow: hidden;
 }
 
 #popUp[hidden] {
@@ -66,9 +82,16 @@ body {
     gap: 20px;
 }
 
+.apartadosCv section {
+    background-color: #ffffff;
+    padding: 20px;
+    border: 1px solid #E3E7EF;
+    border-radius: 10px;
+}
+
 .vistaPreviaCv {
     padding: 20px;
-    background-color: #e9edf0;
+    background-color: #E9ECF7;
     border-radius: 10px;
 }
 
@@ -102,12 +125,6 @@ body {
     white-space: pre-line;
 }
 
-.botonGuardarCv {
-    display: block;
-    width: fit-content;
-    margin: 16px 0 0 auto;
-}
-
 .vistaPreviaCv_titulo {
     text-align: center;
     font-family: Georgia, serif;
@@ -116,4 +133,32 @@ body {
 .accionesApartado {
     display: flex;
     gap: 10px;
+}
+
+.mensajeOk {
+    color: #1a7a2a;
+    text-align: center;
+}
+
+.mensajeError {
+    color: #a71e1e;
+    text-align: center;
+}
+
+.accionesCv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.descargarCv {
+    display: flex;
+    gap: 10px;
+}
+
+.botonGuardarCv {
+    display: block;
+    width: fit-content;
+    margin: 0;
 }

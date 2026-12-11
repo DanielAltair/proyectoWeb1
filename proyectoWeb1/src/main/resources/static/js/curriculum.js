@@ -192,3 +192,11 @@ function editarIdiomas() {
 
     abrirPopUp('/curriculum/popups/idiomas');
 }
+
+// Función para descargar el currículum en PDF.
+function descargarCv() {
+
+    // Accedemos a la dirección del método de descarga del controlador.
+    window.location.href = "/curriculum/descargar/pdf";
+
+}
