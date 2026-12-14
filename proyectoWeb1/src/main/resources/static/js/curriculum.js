@@ -193,10 +193,50 @@ function editarIdiomas() {
     abrirPopUp('/curriculum/popups/idiomas');
 }
 
-// Función para descargar el currículum en PDF.
+// Función para descargar el currículum en el formato seleccionado
 function descargarCv() {
 
-    // Accedemos a la dirección del método de descarga del controlador.
-    window.location.href = "/curriculum/descargar/pdf";
+    // Obtenemos el formato seleccionado
+    let formato = document.getElementById("formatoDescarga").value;
 
+    // Obtenemos el elemento HTML que contiene el currículum
+    let elemento = document.querySelector(".documentoCv");
+    elemento.scrollIntoView();
+    // Comprobamos si el formato seleccionado es PDF
+    if (formato === "pdf") {
+
+        // Opciones para configurar el PDF
+       let opciones = {
+            margin: 10,
+            filename: "curriculum.pdf",
+            image: { type: "jpeg", quality: 0.98 },
+            html2canvas: {
+                scale: 2,
+                scrollY: 0
+            },
+            jsPDF: {
+                unit: "mm",
+                format: "a4",
+                orientation: "portrait"
+            }
+        };
+
+        // Generamos y descargamos el PDF
+        html2pdf().set(opciones).from(elemento).save();
+
+    }
+
+    // Comprobamos si el formato seleccionado es Word
+    else if (formato === "word") {
+
+        // Aquí añadiremos la generación del documento Word
+
+    }
+
+    // Comprobamos si el formato seleccionado es TXT
+    else if (formato === "txt") {
+
+        // Aquí añadiremos la generación del archivo de texto
+
+    }
 }
