@@ -41,7 +41,7 @@ main{
     top: 20%;
     left: 25%;
     width: 50%;
-    height: 63%;
+    height: 66%;
     background-color: #ffffff;
     border: 2px solid #16244C;
     border-radius: 8px;
@@ -74,7 +74,7 @@ main{
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 30px;
-    align-items: start;
+    align-items: stretch;
 }
 
 .apartadosCv {
@@ -104,6 +104,8 @@ main{
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
     overflow-wrap: anywhere;
     font-family: Georgia, serif;
+    height: 91%;
+    box-sizing: border-box;
 }
 
 .documentoCv h1 {
@@ -130,8 +132,10 @@ main{
     font-family: Georgia, serif;
 }
 
+/* Botones de las acciones para añadir/editar datos */ 
 .accionesApartado {
     display: flex;
+    justify-content: flex-end;
     gap: 10px;
 }
 
@@ -161,4 +165,101 @@ main{
     display: block;
     width: fit-content;
     margin: 0;
+}
+
+/* Estilo general de los botones */
+button {
+    background-color: #16244C;
+    color: white;
+    border: 2px solid #16244C;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    /* Transición suave para los efectos */
+    transition: all 0.2s ease;
+}
+
+/* Efecto al pasar el ratón */
+button:hover {
+    background-color: #263968;
+    border-color: #263968;
+    /* Efecto de elevación */
+    transform: translateY(-2px);
+    /* Sombra para dar sensación de profundidad */
+    box-shadow: 0 4px 8px rgba(22, 36, 76, 0.2);
+}
+
+/* Efecto al pulsar */
+button:active {
+    /* Volver a la posición original */
+    transform: translateY(0);
+    /* Eliminar la sombra */
+    box-shadow: none;
+}
+
+/* Botones de acciones de cada apartado */
+.accionesApartado button {
+    background-color: white;
+    color: #16244C;
+}
+/* Efecto al pasar el ratón */
+.accionesApartado button:hover {
+    background-color: #E9ECF7;
+}
+
+/* Botón de guardar el currículum */
+.botonGuardarCv {
+    background-color: #16244C;
+    color: white;
+}
+
+/* Zona de descarga */
+.descargarCv select {
+    padding: 10px;
+    border: 1px solid #788397;
+    border-radius: 7px;
+    background-color: white;
+    color: #17243B;
+    /* Muestra la mano al pasar por encima */
+    cursor: pointer;
+}
+
+/* Adaptación para móviles */
+@media (max-width: 600px) {
+
+    /* Reducimos los márgenes de la página */
+    main {
+        padding: 12px;
+    }
+
+    /* Reducimos el espacio interior de las tarjetas */
+    .apartadosCv section {
+        padding: 15px;
+    }
+
+    /* Permitimos que los botones se ajusten al espacio disponible */
+    .accionesApartado {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    /* Reducimos ligeramente el tamaño de los botones */
+    button {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    /* Reducimos el espacio interior de la vista previa */
+    .vistaPreviaCv {
+        padding: 10px;
+    }
+
+    /* Ajustamos el documento para pantallas pequeñas */
+    .documentoCv {
+        padding: 20px;
+        min-height: 400px;
+    }
+
 }

@@ -214,6 +214,10 @@ function descargarCv() {
                 scale: 2,
                 scrollY: 0
             },
+            pagebreak: {
+                mode: ['css', 'legacy'],
+                avoid: ['h1', 'h2', 'h3', 'p']
+            },
             jsPDF: {
                 unit: "mm",
                 format: "a4",
@@ -229,14 +233,69 @@ function descargarCv() {
     // Comprobamos si el formato seleccionado es Word
     else if (formato === "word") {
 
-        // Aquí añadiremos la generación del documento Word
+        // Obtenemos el elemento HTML que contiene el currículum
+        let elemento = document.querySelector(".documentoCv");
+
+        // Convertimos el contenido HTML en un documento Word
+        domDocx.convertHtmlToDocx(elemento.innerHTML, {
+
+            // Indicamos que queremos conservar los estilos CSS de la página
+            styleSource: "computed",
+
+            // Indicamos de qué elemento debe obtener los estilos
+            root: elemento,
+
+            // Configuramos el tamaño del documento en A4
+            pageSize: "a4",
+
+            // Utilizamos la misma fuente que en la vista previa
+            defaultFont: {
+                family: "Georgia",
+                sizePt: 11
+            }
+
+        }).then(function(blob) {
+
+            // Creamos una dirección temporal para el archivo Word
+            let url = URL.createObjectURL(blob);
+
+            // Creamos un enlace para descargar el documento
+            let enlace = document.createElement("a");
+
+            // Indicamos dónde está el archivo
+            enlace.href = url;
+
+            // Indicamos el nombre del archivo descargado
+            enlace.download = "curriculum.docx";
+
+            // Ejecutamos la descarga
+            enlace.click();
+
+            // Liberamos la dirección temporal
+            URL.revokeObjectURL(url);
+
+        });
+
 
     }
 
     // Comprobamos si el formato seleccionado es TXT
     else if (formato === "txt") {
 
-        // Aquí añadiremos la generación del archivo de texto
+        // Obtenemos el texto del currículum
+        let contenido = document.querySelector(".documentoCv").innerText;
+
+        // Creamos el archivo de texto
+        let archivo = new Blob([contenido], { type: "text/plain;charset=utf-8" });
+
+        // Creamos un enlace para descargarlo
+        let enlace = document.createElement("a");
+        // Genera una dirección temporal que permite acceder al archivo que acabamos de crear
+        enlace.href = URL.createObjectURL(archivo);
+        // Indicamos el nombre del archivo descargado
+        enlace.download = "curriculum.txt";
+        // Ejecutamos la descarga
+        enlace.click();
 
     }
 }
