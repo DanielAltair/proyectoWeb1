@@ -104,6 +104,7 @@
 
                         <p class="mensajeOk" th:if="${mensajeOk}" th:text="${mensajeOk}"></p>
                         <p class="mensajeError" th:if="${mensajeError}" th:text="${mensajeError}"></p>
+
                     <div class="documentoCv">
                         <h1 id="vistaNombre" th:text="${curriculumRequestDto.nombreCompleto != null ? curriculumRequestDto.nombreCompleto : ''}"></h1>
 
@@ -120,7 +121,7 @@
                         <section>
                             <h2>Perfil profesional</h2>
 
-                            <p id="vistaPerfilProfesional" th:text="${curriculumRequestDto.perfilProfesional != null? curriculumRequestDto.perfilProfesional : ''}"></p>
+                            <p id="vistaPerfilProfesional" th:text="${curriculumRequestDto.perfilProfesional != null ? curriculumRequestDto.perfilProfesional : ''}"></p>
                         </section>
 
                         <section>

@@ -80,35 +80,4 @@ public class CurriculumController {
         return "curriculum/popups/idiomas";
     }
 
-    /**
-     * Indica que este método se ejecutará al acceder a /curriculum/descargar/pdf
-     * @autor Daniel
-     * @return
-     */
-    @GetMapping("/descargar/pdf")
-    public ResponseEntity<byte[]> descargarCurriculumPdf(@ModelAttribute CurriculumRequestDto dto) {
-       
-        try {
-            // Creamos un espacio en memoria donde guardar temporalmente el PDF.
-            ByteArrayOutputStream salida = new ByteArrayOutputStream();
-
-            // Creamos un objeto de nuestra clase encargada de generar PDF.
-            GeneradorPdf generador = new GeneradorPdf();
-            // Generamos el PDF con el contenido indicado.
-            generador.generarPdf(salida, "Mi curriculum");
-            // Devolvemos el PDF al navegador para que lo descargue.
-            return ResponseEntity.ok()
-                // Indicamos el nombre que tendrá el archivo descargado.
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=curriculum.pdf")
-                // Indicamos que el tipo de archivo es PDF.
-                .contentType(MediaType.APPLICATION_PDF)
-                // Convertimos el contenido del PDF en bytes y lo enviamos.
-                .body(salida.toByteArray());
-
-        } catch (DocumentException e) {
-        // Si ocurre un error al generar el PDF, devolvemos un error HTTP 500.
-        return ResponseEntity.internalServerError().build();
-
-        }
-    }
 }
