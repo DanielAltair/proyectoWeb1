@@ -17,10 +17,13 @@ h2 {
 form div {
     margin: 12px 0;
 }
-
+/* Estilo de las etiquetas de los formularios */
 label {
+    /* Hace que cada etiqueta ocupe una línea completa */
     display: block;
+    /* Muestra el texto de la etiqueta en negrita */
     font-weight: bold;
+    /* Deja 5 píxeles de separación debajo de la etiqueta */
     margin-bottom: 5px;
 }
 
@@ -35,16 +38,21 @@ input {
 }
 
 textarea {
+    /* Hace que el campo ocupe una línea independiente */
     display: block;
     width: 100%;
+    /* Calcula la altura utilizando el 93% de la altura de la ventana menos 110 píxeles */
     height: calc(93vh - 110px);
+    /* Incluye el padding y el borde dentro del ancho y alto establecidos */
     box-sizing: border-box;
     padding: 8px;
+    /* Añade un borde de 1 píxel de grosor */
     border: 1px solid #a8bac1;
+    /* Redondea las esquinas del campo */
     border-radius: 4px;
     font-family: Arial, sans-serif;
     font-size: 16px;
-    /* Permitir redimensionamiento vertical */
+    /* Permite cambiar el tamaño del campo solamente en vertical */
     resize: vertical;
 }
 

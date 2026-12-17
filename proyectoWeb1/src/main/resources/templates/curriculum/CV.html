@@ -102,9 +102,8 @@
                 <aside class="vistaPreviaCv">
                     <h2 class="vistaPreviaCv_titulo">Vista previa</h2>
 
-                    <p class="mensajeOk" th:if="${mensajeOk}" th:text="${mensajeOk}"></p>
-                    <p class="mensajeError" th:if="${mensajeError}" th:text="${mensajeError}"></p>
-
+                        <p class="mensajeOk" th:if="${mensajeOk}" th:text="${mensajeOk}"></p>
+                        <p class="mensajeError" th:if="${mensajeError}" th:text="${mensajeError}"></p>
                     <div class="documentoCv">
                         <h1 id="vistaNombre" th:text="${curriculumRequestDto.nombreCompleto != null ? curriculumRequestDto.nombreCompleto : ''}"></h1>
 
@@ -156,7 +155,7 @@
                     </div>
 
                     <div class="accionesCv">
-
+                        
                         <div class="descargarCv">
                             <select id="formatoDescarga">
                                 <option value="pdf">PDF</option>

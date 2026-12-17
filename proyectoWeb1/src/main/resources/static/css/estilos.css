@@ -3,6 +3,7 @@ body {
     background-color: #F4F5FC;
     color: #17243B;
     margin: 0;
+    /* Elimina el espacio interior del body con su borde */
     padding: 0px;
 }
 
@@ -28,15 +29,19 @@ main{
     width: 100%;
     height: 100%;
     background-color: #000000;
+    /* Establece la opacidad del elemento 50% de opacidad */
     opacity: 0.5;
+    /* Controla el orden de capas, hace que esté detrás del popup */
     z-index: 10;
 }
-
+/* Oculta el elemento cuando tiene el atributo hidden */
 #fondoOscuro[hidden] {
+    /* Hace que no se muestre en la página */
     display: none;
 }
 
 #popUp {
+    /* Mantiene el popup fijo respecto a la ventana del navegador */
     position: fixed;
     top: 20%;
     left: 25%;
@@ -45,20 +50,26 @@ main{
     background-color: #ffffff;
     border: 2px solid #16244C;
     border-radius: 8px;
+    /* Controla el orden de capas, hace que esté delante del fondo oscuro */
     z-index: 11;
+    /* Oculta el contenido que sobresale de los límites del popup */
     overflow: hidden;
 }
 
+/* Oculta el elemento cuando tiene el atributo hidden */
 #popUp[hidden] {
+    /* Hace que no se muestre en la página */
     display: none;
 }
-
+/* Contenedor del contenido que se muestra dentro del popup */
 #contenidoPopUp {
+    /* Coloca el elemento en una posición concreta respecto a su contenedor */
     position: absolute;
     top: 12%;
     left: 0;
     width: 100%;
     height: 88%;
+    /* Elimina el borde del elemento */
     border: 0;
     background-color: #ffffff;
 }
@@ -67,13 +78,18 @@ main{
     position: absolute;
     top: 2%;
     right: 2%;
+    /* Controla el orden de capas, hace que esté delante del contenido del popup */
     z-index: 12;
 }
 
 .constructorCv {
+    /* Permite que los elementos se distribuyan en una cuadrícula */
     display: grid;
+    /* Define dos columnas de igual tamaño */
     grid-template-columns: 1fr 1fr;
+    /* Define el espacio entre las columnas */
     gap: 30px;
+    /* Hace que los elementos ocupen toda la altura disponible */
     align-items: stretch;
 }
 
@@ -88,31 +104,41 @@ main{
     border: 1px solid #E3E7EF;
     border-radius: 10px;
 }
-
+/* Contenedor de la vista previa del currículum */
 .vistaPreviaCv {
+    /* Deja 20 píxeles de espacio interior */
     padding: 20px;
     background-color: #E9ECF7;
+    /* Redondea las esquinas del contenedor */
     border-radius: 10px;
+    /* Activa Flexbox para organizar los elementos interiores */
+    display: flex;
+    /* Coloca los elementos uno debajo de otro, en vertical */
+    flex-direction: column;
 }
 
 .documentoCv {
     min-height: 700px;
     max-width: 700px;
+    width: 100%;
     margin: 0 auto;
     padding: 35px;
     background-color: white;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    /* Permite que el contenido se ajuste automáticamente al ancho del contenedor para
+    que no se salga*/
     overflow-wrap: anywhere;
     font-family: Georgia, serif;
-    height: 91%;
     box-sizing: border-box;
+    flex-grow: 1;
 }
 
 .documentoCv h1 {
     margin-top: 0;
     font-family: Georgia, serif;
 }
-
+/* Adaptación para pantallas pequeñas, los estilos que hayan
+se aplicarán cuando la pantalla tenga un ancho máximo de 800px */
 @media (max-width: 800px) {
     .constructorCv {
         grid-template-columns: 1fr;
@@ -122,7 +148,7 @@ main{
         min-height: 400px;
     }
 }
-
+/* Permite que los saltos de línea se respeten en el contenido del currículum */
 .documentoCv p {
     white-space: pre-line;
 }
@@ -148,22 +174,29 @@ main{
     color: #a71e1e;
     text-align: center;
 }
-
+/* Botones de acciones del currículum */
 .accionesCv {
+    /* Distribuye los botones a los extremos del contenedor */
     display: flex;
+    /* Distribuye el espacio sobrante entre los botones */
     justify-content: space-between;
+    /* Centra los botones verticalmente */
     align-items: center;
     margin-top: 16px;
 }
-
+/* Botones de descarga y guardar currículum. 
+Los pone uno al lado del otro y deja espacio entre ellos */
 .descargarCv {
     display: flex;
     gap: 10px;
 }
-
+/* Botón de guardar el currículum */
 .botonGuardarCv {
+    /* Hace que el botón se comporte como un elemento de bloque */
     display: block;
+    /* Ajusta el ancho del botón al contenido */
     width: fit-content;
+    /*Elimina los márgenes exteriores del botón */
     margin: 0;
 }
 
